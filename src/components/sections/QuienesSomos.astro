@@ -1,0 +1,33 @@
+---
+import { cifrasClave } from '@/data/tours';
+---
+
+<section id="quienes-somos" class="relative px-6 py-28 sm:py-36">
+  <div class="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+    <div>
+      <p data-reveal class="font-mono-label mb-4 text-xs text-teal-400">Quiénes somos</p>
+      <h2 data-reveal data-reveal-delay="0.05" class="font-display text-3xl font-semibold text-mist-100 sm:text-4xl">
+        Guías de cielo, no solo de terreno
+      </h2>
+      <p data-reveal data-reveal-delay="0.1" class="mt-6 text-mist-400">
+        Somos un equipo de guías astronómicos, anfitriones locales y fotógrafos con base en
+        San Pedro de Atacama. Diseñamos noches de observación para que cada viajero entienda
+        lo que está mirando, no solo lo fotografíe.
+      </p>
+      <p data-reveal data-reveal-delay="0.15" class="mt-4 text-mist-400">
+        Trabajamos con telescopios profesionales, rutas de baja contaminación lumínica y
+        grupos acotados. Cada salida combina ciencia, relato territorial y cuidado del
+        entorno del desierto.
+      </p>
+    </div>
+
+    <div id="stats-grid" data-reveal data-reveal-delay="0.1" class="grid grid-cols-2 gap-4">
+      {cifrasClave.map((cifra) => (
+        <div class="rounded-2xl glass-panel p-6">
+          <p class="font-display text-3xl font-semibold text-nova-400 sm:text-4xl">{cifra.valor}</p>
+          <p class="font-mono-label mt-2 text-[11px] text-mist-400">{cifra.etiqueta}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

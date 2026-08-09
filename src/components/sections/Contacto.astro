@@ -1,0 +1,106 @@
+---
+import { CONTACT } from '@/data/consts';
+
+const faqs = [
+  {
+    pregunta: '¿Cuál es la mejor época para observar el cielo en Atacama?',
+    respuesta:
+      'Atacama tiene cielos despejados durante gran parte del año. Para cielo profundo recomendamos noches cercanas a luna nueva y, entre abril y octubre, noches más largas y frías.',
+  },
+  {
+    pregunta: '¿Necesito experiencia previa para hacer un tour de astroturismo?',
+    respuesta:
+      'No. Los tours de observación grupal están diseñados para cualquier persona, sin conocimientos previos de astronomía.',
+  },
+  {
+    pregunta: '¿Qué debo llevar a un tour nocturno?',
+    respuesta:
+      'Ropa abrigada por capas, calzado cerrado y agua. Si quieres practicar astrofotografía, puedes llevar cámara con controles manuales y trípode.',
+  },
+];
+---
+
+<section id="contacto" class="relative px-6 py-28 sm:py-36">
+  <div class="mx-auto grid max-w-6xl gap-14 lg:grid-cols-2">
+    <div>
+      <p data-reveal class="font-mono-label mb-4 text-xs text-teal-400">Contacto</p>
+      <h2 data-reveal data-reveal-delay="0.05" class="font-display text-3xl font-semibold text-mist-100 sm:text-4xl">
+        Coordinemos tu próxima noche
+      </h2>
+      <p data-reveal data-reveal-delay="0.1" class="mt-4 text-mist-400">
+        Escríbenos por el formulario, WhatsApp o redes sociales. Respondemos
+        dentro de 24 horas hábiles.
+      </p>
+
+      <div data-reveal data-reveal-delay="0.15" class="mt-8 space-y-3 text-sm">
+        <a data-contact-email href={`mailto:${CONTACT.email}`} class="flex items-center gap-3 text-mist-100 hover:text-nova-400">
+          <span class="font-mono-label text-[10px] text-mist-400">Email</span> <span data-content="contact.email">{CONTACT.email}</span>
+        </a>
+        <a data-contact-whatsapp href={`https://wa.me/${CONTACT.whatsapp}`} class="flex items-center gap-3 text-mist-100 hover:text-nova-400">
+          <span class="font-mono-label text-[10px] text-mist-400">WhatsApp</span> <span data-content="contact.phone">{CONTACT.phone}</span>
+        </a>
+        <p class="flex items-center gap-3 text-mist-100">
+          <span class="font-mono-label text-[10px] text-mist-400">Ubicación</span> <span data-content="contact.address">{CONTACT.address}</span>
+        </p>
+      </div>
+
+      <div id="faqs-list" data-reveal data-reveal-delay="0.2" class="mt-10 space-y-5">
+        {faqs.map((faq) => (
+          <details class="group rounded-xl glass-panel p-4">
+            <summary class="cursor-pointer list-none text-sm font-semibold text-mist-100 marker:content-none">
+              {faq.pregunta}
+            </summary>
+            <p class="mt-2 text-sm text-mist-400">{faq.respuesta}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+
+    <!--
+      NOTA: este formulario es solo de interfaz (no envía datos todavía).
+      Instrucciones para conectarlo a un servicio real (Formspree, Resend,
+      etc.) en el README, sección "Conectar el formulario de contacto".
+    -->
+    <form id="contact-form" data-reveal data-reveal-delay="0.1" class="rounded-2xl glass-panel p-7">
+      <div class="grid gap-5">
+        <div>
+          <label for="nombre" class="font-mono-label text-[11px] text-mist-400">Nombre</label>
+          <input
+            id="nombre"
+            name="nombre"
+            type="text"
+            required
+            class="mt-2 w-full rounded-lg border border-mist-100/15 bg-space-950/60 px-4 py-2.5 text-sm text-mist-100 outline-none focus:border-nova-400"
+          />
+        </div>
+        <div>
+          <label for="email" class="font-mono-label text-[11px] text-mist-400">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            class="mt-2 w-full rounded-lg border border-mist-100/15 bg-space-950/60 px-4 py-2.5 text-sm text-mist-100 outline-none focus:border-nova-400"
+          />
+        </div>
+        <div>
+          <label for="mensaje" class="font-mono-label text-[11px] text-mist-400">Mensaje</label>
+          <textarea
+            id="mensaje"
+            name="mensaje"
+            rows="4"
+            required
+            class="mt-2 w-full rounded-lg border border-mist-100/15 bg-space-950/60 px-4 py-2.5 text-sm text-mist-100 outline-none focus:border-nova-400"
+          ></textarea>
+        </div>
+        <button
+          type="submit"
+          class="mt-2 rounded-full bg-nova-400 py-3 text-sm font-semibold text-space-950 transition-transform duration-300 hover:scale-[1.02]"
+        >
+          Enviar mensaje
+        </button>
+        <p id="contact-form-status" class="text-sm text-mist-400" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</section>
